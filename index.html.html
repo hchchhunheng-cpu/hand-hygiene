@@ -1,0 +1,509 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.root{padding:1rem 0}
+.header{background:#0F6E56;border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem;color:#E1F5EE}
+.header h1{font-size:16px;font-weight:500;color:#9FE1CB}
+.header p{font-size:12px;color:#5DCAA5;margin-top:2px}
+.tabs{display:flex;gap:0;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);overflow:hidden;margin-bottom:1rem}
+.tab{flex:1;padding:8px 4px;font-size:13px;background:var(--color-background-primary);color:var(--color-text-secondary);border:none;cursor:pointer;border-right:0.5px solid var(--color-border-tertiary)}
+.tab:last-child{border-right:none}
+.tab.active{background:#0F6E56;color:#E1F5EE;font-weight:500}
+.section{display:none}
+.section.visible{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:12px}
+.card-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:0.75rem;display:flex;align-items:center;gap:8px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.field-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+label{font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:3px}
+input,select,textarea{width:100%;font-size:13px;padding:6px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.moment-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.moment-btn{padding:10px 8px;font-size:12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer;text-align:left;line-height:1.4}
+.moment-btn.selected{background:#E1F5EE;border-color:#1D9E75;color:#085041;font-weight:500}
+.moment-num{font-size:18px;font-weight:500;color:#1D9E75;display:block;margin-bottom:2px}
+.product-toggle{display:flex;gap:8px;margin-bottom:10px}
+.prod-btn{flex:1;padding:10px;font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;text-align:center}
+.prod-btn.selected-alcohol{background:#E6F1FB;border-color:#378ADD;color:#0C447C;font-weight:500}
+.prod-btn.selected-soap{background:#FAEEDA;border-color:#BA7517;color:#633806;font-weight:500}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.step-box{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px;cursor:pointer;text-align:center;background:var(--color-background-primary)}
+.step-box.done{background:#EAF3DE;border-color:#639922}
+.step-box.done .step-num{color:#3B6D11}
+.step-num{font-size:18px;font-weight:500;color:var(--color-text-secondary);display:block}
+.step-label{font-size:11px;color:var(--color-text-secondary);margin-top:2px;line-height:1.3}
+.step-box.done .step-label{color:#3B6D11}
+.compliance-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.compliance-label{font-size:13px;color:var(--color-text-primary);flex:1}
+.compliance-opts{display:flex;gap:6px}
+.comp-btn{padding:4px 12px;font-size:12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer}
+.comp-btn.yes{background:#EAF3DE;border-color:#639922;color:#27500A}
+.comp-btn.no{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.comp-btn.na{background:#F1EFE8;border-color:#888780;color:#444441}
+.submit-btn{width:100%;padding:12px;font-size:14px;font-weight:500;background:#0F6E56;color:#E1F5EE;border:none;border-radius:var(--border-radius-md);cursor:pointer;margin-top:4px}
+.submit-btn:active{opacity:0.85}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.metric-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.9rem 1rem}
+.metric-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.metric-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.metric-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.log-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.log-table th{text-align:left;color:var(--color-text-secondary);font-weight:400;padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.log-table td{padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.badge-green{background:#EAF3DE;color:#3B6D11}
+.badge-red{background:#FCEBEB;color:#A32D2D}
+.badge-amber{background:#FAEEDA;color:#854F0B}
+.badge-blue{background:#E6F1FB;color:#185FA5}
+.chart-wrap{position:relative;width:100%;height:180px}
+.progress-bar-bg{background:var(--color-border-tertiary);border-radius:3px;height:8px;width:100%;margin-top:4px}
+.progress-bar-fill{height:8px;border-radius:3px;background:#1D9E75}
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ref-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem}
+.step-ref{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.step-ref:last-child{border-bottom:none}
+.step-circle{width:28px;height:28px;border-radius:50%;background:#E1F5EE;color:#085041;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.moment-ref{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.moment-ref:last-child{border-bottom:none}
+.moment-circle{width:28px;height:28px;border-radius:50%;background:#FAEEDA;color:#633806;font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.toast{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#0F6E56;color:#E1F5EE;padding:10px 20px;border-radius:var(--border-radius-md);font-size:14px;font-weight:500;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap;z-index:10}
+.toast.show{opacity:1}
+.section-hdr{font-size:12px;color:var(--color-text-secondary);font-weight:500;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
+</style>
+
+<div class="root" style="position:relative">
+<div id="toast" class="toast">Observation saved!</div>
+
+<div class="header">
+  <h1><i class="ti ti-building-hospital" aria-hidden="true" style="font-size:16px"></i> Hand hygiene surveillance</h1>
+  <p>Pursat Provincial Referral Hospital — WHO 5 moments / 6 steps protocol</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('observe')"><i class="ti ti-clipboard-list" aria-hidden="true"></i> Observe</button>
+  <button class="tab" onclick="switchTab('dashboard')"><i class="ti ti-chart-bar" aria-hidden="true"></i> Dashboard</button>
+  <button class="tab" onclick="switchTab('reference')"><i class="ti ti-book" aria-hidden="true"></i> Reference</button>
+</div>
+
+<div id="sec-observe" class="section visible">
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-user" aria-hidden="true" style="color:#1D9E75"></i> Observer info</div>
+    <div class="field-row">
+      <div><label>Observer name</label><input id="obs-name" type="text" placeholder="e.g. Sok Dara"></div>
+      <div><label>Date</label><input id="obs-date" type="date"></div>
+    </div>
+    <div class="field-row">
+      <div><label>Ward / department</label>
+        <select id="obs-ward">
+          <option value="">Select ward</option>
+          <option>Emergency (ER)</option>
+          <option>ICU</option>
+          <option>Maternity</option>
+          <option>Paediatrics</option>
+          <option>General medicine</option>
+          <option>Surgery</option>
+          <option>OPD</option>
+        </select>
+      </div>
+      <div><label>Staff category</label>
+        <select id="obs-staff">
+          <option value="">Select category</option>
+          <option>Doctor</option>
+          <option>Nurse</option>
+          <option>Midwife</option>
+          <option>Lab technician</option>
+          <option>Support staff</option>
+          <option>Student</option>
+        </select>
+      </div>
+    </div>
+    <div><label>Shift</label>
+      <div style="display:flex;gap:8px;margin-top:3px">
+        <button class="comp-btn na" id="shift-m" onclick="setShift('Morning')">Morning</button>
+        <button class="comp-btn na" id="shift-a" onclick="setShift('Afternoon')">Afternoon</button>
+        <button class="comp-btn na" id="shift-n" onclick="setShift('Night')">Night</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-clock" aria-hidden="true" style="color:#1D9E75"></i> WHO moment (select one)</div>
+    <div class="moment-grid">
+      <button class="moment-btn" id="mom-1" onclick="selectMoment(1)"><span class="moment-num">1</span>Before touching a patient</button>
+      <button class="moment-btn" id="mom-2" onclick="selectMoment(2)"><span class="moment-num">2</span>Before clean / aseptic procedure</button>
+      <button class="moment-btn" id="mom-3" onclick="selectMoment(3)"><span class="moment-num">3</span>After body fluid exposure risk</button>
+      <button class="moment-btn" id="mom-4" onclick="selectMoment(4)"><span class="moment-num">4</span>After touching a patient</button>
+      <button class="moment-btn" id="mom-5" onclick="selectMoment(5)"><span class="moment-num">5</span>After touching patient surroundings</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-droplet" aria-hidden="true" style="color:#1D9E75"></i> Product used</div>
+    <div class="product-toggle">
+      <button class="prod-btn" id="prod-alcohol" onclick="selectProduct('alcohol')"><i class="ti ti-flask" aria-hidden="true"></i> Alcohol-based handrub (ABHR)</button>
+      <button class="prod-btn" id="prod-soap" onclick="selectProduct('soap')"><i class="ti ti-ripple" aria-hidden="true"></i> Soap and water</button>
+      <button class="prod-btn" id="prod-none" onclick="selectProduct('none')"><i class="ti ti-x" aria-hidden="true"></i> None / missed</button>
+    </div>
+  </div>
+
+  <div class="card" id="steps-card">
+    <div class="card-title"><i class="ti ti-hand-stop" aria-hidden="true" style="color:#1D9E75"></i> 6-step technique (tap steps completed)</div>
+    <div class="steps-grid">
+      <div class="step-box" id="step-1" onclick="toggleStep(1)">
+        <span class="step-num">1</span>
+        <div class="step-label">Palm to palm</div>
+      </div>
+      <div class="step-box" id="step-2" onclick="toggleStep(2)">
+        <span class="step-num">2</span>
+        <div class="step-label">Right over left dorsum (& vice versa)</div>
+      </div>
+      <div class="step-box" id="step-3" onclick="toggleStep(3)">
+        <span class="step-num">3</span>
+        <div class="step-label">Palm to palm, fingers interlaced</div>
+      </div>
+      <div class="step-box" id="step-4" onclick="toggleStep(4)">
+        <span class="step-num">4</span>
+        <div class="step-label">Backs of fingers to opposing palms</div>
+      </div>
+      <div class="step-box" id="step-5" onclick="toggleStep(5)">
+        <span class="step-num">5</span>
+        <div class="step-label">Rotational rubbing of left thumb (& right)</div>
+      </div>
+      <div class="step-box" id="step-6" onclick="toggleStep(6)">
+        <span class="step-num">6</span>
+        <div class="step-label">Rotational rubbing of fingertips (both hands)</div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--color-text-secondary)">Steps completed: <strong id="steps-count">0</strong> / 6</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-checklist" aria-hidden="true" style="color:#1D9E75"></i> Compliance checklist</div>
+    <div class="compliance-row">
+      <div class="compliance-label">Hand hygiene performed at the right moment?</div>
+      <div class="compliance-opts">
+        <button class="comp-btn" id="c1-yes" onclick="setComp(1,'yes')">Yes</button>
+        <button class="comp-btn" id="c1-no" onclick="setComp(1,'no')">No</button>
+        <button class="comp-btn" id="c1-na" onclick="setComp(1,'na')">N/A</button>
+      </div>
+    </div>
+    <div class="compliance-row">
+      <div class="compliance-label">Correct product used for the indication?</div>
+      <div class="compliance-opts">
+        <button class="comp-btn" id="c2-yes" onclick="setComp(2,'yes')">Yes</button>
+        <button class="comp-btn" id="c2-no" onclick="setComp(2,'no')">No</button>
+        <button class="comp-btn" id="c2-na" onclick="setComp(2,'na')">N/A</button>
+      </div>
+    </div>
+    <div class="compliance-row">
+      <div class="compliance-label">All 6 steps followed correctly?</div>
+      <div class="compliance-opts">
+        <button class="comp-btn" id="c3-yes" onclick="setComp(3,'yes')">Yes</button>
+        <button class="comp-btn" id="c3-no" onclick="setComp(3,'no')">No</button>
+        <button class="comp-btn" id="c3-na" onclick="setComp(3,'na')">N/A</button>
+      </div>
+    </div>
+    <div class="compliance-row">
+      <div class="compliance-label">Adequate duration (20–30s soap / 20–30s ABHR)?</div>
+      <div class="compliance-opts">
+        <button class="comp-btn" id="c4-yes" onclick="setComp(4,'yes')">Yes</button>
+        <button class="comp-btn" id="c4-no" onclick="setComp(4,'no')">No</button>
+        <button class="comp-btn" id="c4-na" onclick="setComp(4,'na')">N/A</button>
+      </div>
+    </div>
+    <div class="compliance-row">
+      <div class="compliance-label">Product available / accessible at point of care?</div>
+      <div class="compliance-opts">
+        <button class="comp-btn" id="c5-yes" onclick="setComp(5,'yes')">Yes</button>
+        <button class="comp-btn" id="c5-no" onclick="setComp(5,'no')">No</button>
+        <button class="comp-btn" id="c5-na" onclick="setComp(5,'na')">N/A</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-notes" aria-hidden="true" style="color:#1D9E75"></i> Notes (optional)</div>
+    <textarea id="obs-notes" rows="2" placeholder="Any remarks or barriers observed..."></textarea>
+  </div>
+
+  <button class="submit-btn" onclick="submitObs()"><i class="ti ti-device-floppy" aria-hidden="true"></i> Save observation</button>
+</div>
+
+<div id="sec-dashboard" class="section">
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-label">Total observations</div>
+      <div class="metric-val" id="d-total">0</div>
+      <div class="metric-sub">this session</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Overall compliance</div>
+      <div class="metric-val" id="d-compliance">—</div>
+      <div class="metric-sub">moments performed</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">6-step full compliance</div>
+      <div class="metric-val" id="d-steps">—</div>
+      <div class="metric-sub">all 6 steps done</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">ABHR vs soap</div>
+      <div class="metric-val" id="d-product">—</div>
+      <div class="metric-sub">alcohol-based use</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> Compliance by moment</div>
+    <div id="moment-bars"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> Compliance by ward</div>
+    <div class="chart-wrap"><canvas id="wardChart" role="img" aria-label="Bar chart of hand hygiene compliance rate per ward">Ward compliance</canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-list" aria-hidden="true"></i> Recent observations</div>
+    <div style="overflow-x:auto">
+      <table class="log-table">
+        <thead><tr>
+          <th style="width:80px">Time</th>
+          <th style="width:70px">Ward</th>
+          <th style="width:70px">Staff</th>
+          <th style="width:60px">Moment</th>
+          <th style="width:70px">Product</th>
+          <th style="width:50px">Steps</th>
+          <th style="width:70px">Compliant</th>
+        </tr></thead>
+        <tbody id="obs-log"></tbody>
+      </table>
+    </div>
+    <div id="no-obs" style="font-size:13px;color:var(--color-text-secondary);text-align:center;padding:1rem">No observations yet. Use the Observe tab to start.</div>
+  </div>
+
+  <div style="margin-top:8px;display:flex;gap:8px">
+    <button onclick="exportCSV()"><i class="ti ti-download" aria-hidden="true"></i> Export CSV</button>
+    <button onclick="sendPrompt('Give me recommendations to improve hand hygiene compliance at Pursat Provincial Referral Hospital based on WHO guidelines')">WHO improvement tips ↗</button>
+  </div>
+</div>
+
+<div id="sec-reference" class="section">
+  <div class="ref-grid">
+    <div class="ref-card">
+      <div class="section-hdr" style="color:#085041">5 moments for hand hygiene</div>
+      <div class="moment-ref"><div class="moment-circle">1</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Before touching a patient</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Protect patient from harmful germs on your hands</div></div></div>
+      <div class="moment-ref"><div class="moment-circle">2</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Before clean/aseptic procedure</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Protect patient against harmful germs including the patient's own</div></div></div>
+      <div class="moment-ref"><div class="moment-circle">3</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">After body fluid exposure risk</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Protect yourself and the healthcare environment</div></div></div>
+      <div class="moment-ref"><div class="moment-circle">4</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">After touching a patient</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Protect yourself and healthcare environment from patient's germs</div></div></div>
+      <div class="moment-ref"><div class="moment-circle">5</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">After touching patient surroundings</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Protect yourself and the healthcare environment</div></div></div>
+    </div>
+
+    <div class="ref-card">
+      <div class="section-hdr" style="color:#085041">6-step hand hygiene technique</div>
+      <div class="step-ref"><div class="step-circle">1</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Palm to palm</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Rub palms together</div></div></div>
+      <div class="step-ref"><div class="step-circle">2</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Dorsum of hands</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Right palm over left dorsum, interlaced fingers, and vice versa</div></div></div>
+      <div class="step-ref"><div class="step-circle">3</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Interlaced fingers</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Palm to palm with fingers interlaced</div></div></div>
+      <div class="step-ref"><div class="step-circle">4</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Backs of fingers</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Backs of fingers to opposing palms with fingers interlocked</div></div></div>
+      <div class="step-ref"><div class="step-circle">5</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Thumbs</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Rotational rubbing of left thumb clasped in right palm, and vice versa</div></div></div>
+      <div class="step-ref"><div class="step-circle">6</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Fingertips</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">Rotational rubbing of clasped fingers of right hand in left palm, and vice versa</div></div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <div class="card-title"><i class="ti ti-info-circle" aria-hidden="true" style="color:#1D9E75"></i> Key guidance</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px">
+      <div style="padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <div style="font-weight:500;margin-bottom:4px;color:var(--color-text-primary)"><i class="ti ti-flask" style="font-size:14px;color:#378ADD" aria-hidden="true"></i> ABHR (alcohol handrub)</div>
+        <div style="color:var(--color-text-secondary)">20–30 seconds. Preferred for most moments. Use when hands not visibly soiled.</div>
+      </div>
+      <div style="padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+        <div style="font-weight:500;margin-bottom:4px;color:var(--color-text-primary)"><i class="ti ti-ripple" style="font-size:14px;color:#BA7517" aria-hidden="true"></i> Soap and water</div>
+        <div style="color:var(--color-text-secondary)">40–60 seconds. Required when hands visibly soiled or after C. difficile exposure.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:8px">
+    <button onclick="sendPrompt('What are the WHO hand hygiene improvement strategies for hospitals in low-resource settings like Cambodia?')">WHO strategies for low-resource settings ↗</button>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+let observations = [];
+let selMoment = null, selProduct = null, selShift = null;
+let stepsCompleted = new Set();
+let compState = {1:null,2:null,3:null,4:null,5:null};
+let wardChart = null;
+
+function switchTab(t) {
+  document.querySelectorAll('.tab').forEach((b,i)=>{
+    const tabs=['observe','dashboard','reference'];
+    b.classList.toggle('active', tabs[i]===t);
+  });
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('visible'));
+  document.getElementById('sec-'+t).classList.add('visible');
+  if(t==='dashboard') renderDashboard();
+}
+
+function selectMoment(n) {
+  selMoment = n;
+  for(let i=1;i<=5;i++) document.getElementById('mom-'+i).classList.toggle('selected', i===n);
+}
+
+function selectProduct(p) {
+  selProduct = p;
+  document.getElementById('prod-alcohol').className='prod-btn'+(p==='alcohol'?' selected-alcohol':'');
+  document.getElementById('prod-soap').className='prod-btn'+(p==='soap'?' selected-soap':'');
+  document.getElementById('prod-none').className='prod-btn'+(p==='none'?' comp-btn na':'');
+  document.getElementById('steps-card').style.opacity = p==='none' ? '0.4' : '1';
+  document.getElementById('steps-card').style.pointerEvents = p==='none' ? 'none' : '';
+}
+
+function toggleStep(n) {
+  if(stepsCompleted.has(n)) stepsCompleted.delete(n);
+  else stepsCompleted.add(n);
+  document.getElementById('step-'+n).classList.toggle('done', stepsCompleted.has(n));
+  document.getElementById('steps-count').textContent = stepsCompleted.size;
+}
+
+function setComp(n, val) {
+  compState[n] = val;
+  ['yes','no','na'].forEach(v=>{
+    const el = document.getElementById('c'+n+'-'+v);
+    el.className = 'comp-btn' + (v===val ? ' '+v : '');
+  });
+}
+
+function setShift(s) {
+  selShift = s;
+  ['Morning','Afternoon','Night'].forEach(sh=>{
+    const id = 'shift-'+sh[0].toLowerCase();
+    document.getElementById(id).className = 'comp-btn' + (sh===s ? ' yes' : ' na');
+  });
+}
+
+function submitObs() {
+  const ward = document.getElementById('obs-ward').value;
+  const staff = document.getElementById('obs-staff').value;
+  const name = document.getElementById('obs-name').value;
+  if (!ward || !staff || !selMoment || !selProduct) {
+    alert('Please fill in: ward, staff category, select a moment and product.');
+    return;
+  }
+  const compliantMoment = compState[1] === 'yes';
+  const allSteps = stepsCompleted.size === 6;
+  const now = new Date();
+  const time = now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  observations.push({
+    time, ward, staff, moment: selMoment, product: selProduct,
+    steps: stepsCompleted.size, compliant: selProduct !== 'none' && compliantMoment,
+    allSteps: selProduct !== 'none' && allSteps,
+    notes: document.getElementById('obs-notes').value,
+    shift: selShift, observer: name
+  });
+  showToast();
+  resetForm();
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+function resetForm() {
+  selMoment=null; selProduct=null; stepsCompleted=new Set(); compState={1:null,2:null,3:null,4:null,5:null};
+  for(let i=1;i<=5;i++) document.getElementById('mom-'+i).classList.remove('selected');
+  ['alcohol','soap','none'].forEach(p=>{document.getElementById('prod-'+p).className='prod-btn'});
+  for(let i=1;i<=6;i++){document.getElementById('step-'+i).classList.remove('done');}
+  document.getElementById('steps-count').textContent='0';
+  for(let i=1;i<=5;i++) ['yes','no','na'].forEach(v=>{document.getElementById('c'+i+'-'+v).className='comp-btn';});
+  document.getElementById('obs-notes').value='';
+  document.getElementById('steps-card').style.opacity='1';
+  document.getElementById('steps-card').style.pointerEvents='';
+  ['Morning','Afternoon','Night'].forEach(sh=>{
+    document.getElementById('shift-'+sh[0].toLowerCase()).className='comp-btn na';
+  });
+  selShift=null;
+}
+
+function renderDashboard() {
+  const total = observations.length;
+  document.getElementById('d-total').textContent = total;
+  if(total===0){
+    document.getElementById('d-compliance').textContent='—';
+    document.getElementById('d-steps').textContent='—';
+    document.getElementById('d-product').textContent='—';
+    document.getElementById('obs-log').innerHTML='';
+    document.getElementById('no-obs').style.display='block';
+    document.getElementById('moment-bars').innerHTML='<div style="font-size:13px;color:var(--color-text-secondary);padding:0.5rem 0">No data yet.</div>';
+    return;
+  }
+  document.getElementById('no-obs').style.display='none';
+  const withProduct = observations.filter(o=>o.product!=='none');
+  const compRate = withProduct.length ? Math.round(withProduct.filter(o=>o.compliant).length/withProduct.length*100) : 0;
+  const stepRate = withProduct.length ? Math.round(withProduct.filter(o=>o.allSteps).length/withProduct.length*100) : 0;
+  const abhrRate = withProduct.length ? Math.round(withProduct.filter(o=>o.product==='alcohol').length/withProduct.length*100) : 0;
+  document.getElementById('d-compliance').textContent = compRate+'%';
+  document.getElementById('d-steps').textContent = stepRate+'%';
+  document.getElementById('d-product').textContent = abhrRate+'%';
+
+  const momentNames = ['Before touching patient','Before aseptic proc.','After fluid exposure','After touching patient','After surroundings'];
+  let bars = '';
+  for(let m=1;m<=5;m++){
+    const mObs = observations.filter(o=>o.moment===m && o.product!=='none');
+    const rate = mObs.length ? Math.round(mObs.filter(o=>o.compliant).length/mObs.length*100) : null;
+    const col = rate===null ? '#B4B2A9' : rate>=80 ? '#1D9E75' : rate>=60 ? '#BA7517' : '#E24B4A';
+    bars += `<div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+        <span style="color:var(--color-text-primary)">Moment ${m}: ${momentNames[m-1]}</span>
+        <span style="color:var(--color-text-secondary)">${rate===null?'No data':rate+'% ('+mObs.length+' obs)'}</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${rate??0}%;background:${col}"></div></div>
+    </div>`;
+  }
+  document.getElementById('moment-bars').innerHTML = bars;
+
+  const wards = [...new Set(observations.map(o=>o.ward))];
+  const wardData = wards.map(w=>{
+    const wObs = observations.filter(o=>o.ward===w && o.product!=='none');
+    return wObs.length ? Math.round(wObs.filter(o=>o.compliant).length/wObs.length*100) : 0;
+  });
+  const bgColors = wardData.map(v => v>=80 ? '#1D9E75' : v>=60 ? '#BA7517' : '#E24B4A');
+  if(wardChart) wardChart.destroy();
+  wardChart = new Chart(document.getElementById('wardChart'),{
+    type:'bar',
+    data:{labels:wards,datasets:[{label:'Compliance %',data:wardData,backgroundColor:bgColors,barPercentage:0.5}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{x:{ticks:{color:'#888780',font:{size:11}},grid:{display:false}},
+              y:{min:0,max:100,ticks:{color:'#888780',font:{size:11},callback:v=>v+'%'},grid:{color:'rgba(136,135,128,0.12)'}}}}
+  });
+
+  const tbody = document.getElementById('obs-log');
+  const rows = [...observations].reverse().slice(0,20).map(o=>{
+    const prodBadge = o.product==='alcohol' ? '<span class="badge badge-blue">ABHR</span>' : o.product==='soap' ? '<span class="badge badge-amber">Soap</span>' : '<span class="badge" style="background:#F1EFE8;color:#444441">None</span>';
+    const compBadge = o.product==='none' ? '<span class="badge badge-amber">Missed</span>' : o.compliant ? '<span class="badge badge-green">Yes</span>' : '<span class="badge badge-red">No</span>';
+    const ward = o.ward.replace('Emergency (ER)','ER').replace('General medicine','Gen. med').replace('Paediatrics','Paeds');
+    return `<tr><td>${o.time}</td><td>${ward}</td><td>${o.staff.replace('Lab technician','Lab tech')}</td><td>M${o.moment}</td><td>${prodBadge}</td><td>${o.product==='none'?'—':o.steps+'/6'}</td><td>${compBadge}</td></tr>`;
+  }).join('');
+  tbody.innerHTML = rows;
+}
+
+function exportCSV() {
+  if(!observations.length){alert('No observations to export.');return;}
+  const hdr = 'Time,Observer,Ward,Staff,Shift,Moment,Product,Steps,Compliant,All Steps,Notes\n';
+  const rows = observations.map(o=>[o.time,o.observer,o.ward,o.staff,o.shift||'',o.moment,o.product,o.steps,o.compliant?'Yes':'No',o.allSteps?'Yes':'No','"'+(o.notes||'').replace(/"/g,"'")+'"'].join(',')).join('\n');
+  const blob = new Blob([hdr+rows],{type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'hand_hygiene_pursat_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+
+document.getElementById('obs-date').valueAsDate = new Date();
+</script>
